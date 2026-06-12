@@ -1,0 +1,8 @@
+flask
+fastapi
+uvicorn
+typing
+pydantic
+pydantic_settings
+scikit-learn
+pandas
