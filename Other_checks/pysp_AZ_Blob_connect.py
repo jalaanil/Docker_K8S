@@ -2,8 +2,11 @@ from pyspark.sql import SparkSession
 from pyspark.sql.functions import from_csv, from_json
 from pyspark.sql.types import StructType, StructField ,StringType
 from pyspark.sql.functions import col 
+
+from dotenv import load_dotenv
 import os
 
+load_dotenv()
 
 def get_simple_spark():
     # spark = SparkSession.builder \
@@ -34,7 +37,7 @@ def read_azblob():
     try:
         print("connecting to azure blob")
   
-        key = ""
+        key = os.getenv("AZ_BLOB_KEY")
         spark.conf.set(
             "fs.azure.account.key.csb100320009a39f4a9.blob.core.windows.net",    
             key

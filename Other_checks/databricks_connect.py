@@ -1,10 +1,15 @@
 from databricks import sql
 import pandas as pd
 
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 # 1. Define your connection variables
 SERVER_HOSTNAME = "dbc-3b3d0e32-a47f.cloud.databricks.com"
-HTTP_PATH = ""
-ACCESS_TOKEN = ""
+HTTP_PATH = "/sql/1.0/warehouses/11c189cd9a46e89f"
+ACCESS_TOKEN = os.getenv( "DATABRICKS_TOKEN" )
 
 
 # 2. Establish the connection
